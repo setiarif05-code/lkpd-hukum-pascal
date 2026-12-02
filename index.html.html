@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKPD Digital Hukum Pascal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#12232e;--mute:#53687a;--fluid:#0d5c8f;--fluid-d:#093d60;--amber:#f0a30a;--line:#cfdbe3;--ok:#1d7a4a;--bad:#b3261e;--tint:#e3f0f8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a22;--card:#152632;--ink:#e8f0f5;--mute:#9db3c3;--fluid:#6cb8ec;--fluid-d:#bfe2f7;--line:#2a4252;--tint:#1a3547;--ok:#5fd193;--bad:#ff8a80}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .6em}
+header{background:linear-gradient(135deg,#093d60,#0d5c8f);color:#fff;padding:48px 20px 40px}
+header .in,main,nav .in{max-width:980px;margin:0 auto}
+header h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:.3em}
+header p{margin:0;max-width:60ch;color:#d5e9f7}
+.tag{display:inline-block;background:var(--amber);color:#1b1300;font-weight:700;font-size:.85rem;padding:3px 12px;border-radius:99px;margin-bottom:14px}
+nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font-size:.9rem;padding:6px 12px;border-radius:8px}
+nav a:hover,nav a.on{background:var(--tint);color:var(--fluid-d)}
+main{padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-bottom:22px}
+section>h2{font-size:1.5rem;display:flex;gap:12px;align-items:center}
+section>h2 span{flex:none;background:var(--fluid);color:#fff;font:700 .95rem "Atkinson Hyperlegible",sans-serif;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.formula{background:var(--tint);border-left:5px solid var(--amber);padding:14px 18px;border-radius:8px;margin:14px 0;font-size:1.15rem;text-align:center}
+.fr{display:inline-block;vertical-align:middle;text-align:center}
+.fr b{display:block;font-weight:400;padding:0 6px}.fr b:first-child{border-bottom:1.5px solid currentColor}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.mini b{color:var(--fluid-d)}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.idg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:4px}
+button,.btn{font:700 .95rem "Atkinson Hyperlegible",sans-serif;background:var(--fluid);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt,.btn.alt{background:transparent;color:var(--fluid-d);border:1.5px solid var(--fluid)}
+button:hover,.btn:hover{filter:brightness(1.1)}
+.sim{border:2px solid var(--fluid);border-radius:12px;overflow:hidden;margin:16px 0;background:#fff}
+.sim iframe{width:100%;height:600px;border:0;display:block}
+.simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--tint);padding:10px 14px;font-size:.9rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}
+th{background:var(--tint);font-size:.85rem}
+td input{text-align:center;padding:6px 4px}
+td.calc{font-weight:700;background:var(--bg)}
+.q{border-top:1px dashed var(--line);padding:14px 0}.q:first-of-type{border-top:0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-weight:400}
+.opt input{width:auto;margin-top:7px}
+.fb{font-weight:700;margin-top:4px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+details{background:var(--tint);border-radius:8px;padding:8px 14px;margin-top:8px}summary{cursor:pointer;font-weight:700}
+.score{font:800 1.6rem Fraunces,serif;color:var(--fluid-d);margin-top:12px}
+ol,ul{padding-left:1.3em}li{margin:.25em 0}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 16px 40px}
+@media print{nav,.simbar,button,.btn{display:none}.sim iframe{height:300px}section{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<span class="tag">Fisika • Fluida Statis • Kelas XI</span>
+<h1>LKPD Digital Hukum Pascal</h1>
+<p>Lembar kerja berbantuan Simulator Hukum Pascal Interaktif. Pelajari konsepnya, lakukan percobaan virtual, lalu catat dan analisis hasilnya.</p>
+</div></header>
+
+<nav><div class="in" id="menu">
+<a href="#identitas">Identitas</a><a href="#tujuan">Tujuan</a><a href="#petunjuk">Petunjuk</a><a href="#materi">Materi</a><a href="#contoh">Contoh Soal</a><a href="#eksperimen">Eksperimen</a><a href="#tabel">Tabel Pengamatan</a><a href="#analisis">Analisis</a><a href="#latihan">Latihan</a><a href="#evaluasi">Evaluasi</a><a href="#refleksi">Refleksi</a>
+</div></nav>
+
+<main>
+
+<section id="identitas"><h2><span>1</span>Identitas</h2>
+<div class="idg">
+<div><label for="nama">Nama</label><input id="nama" autocomplete="name"></div>
+<div><label for="kelas">Kelas</label><input id="kelas"></div>
+<div><label for="kelompok">Kelompok</label><input id="kelompok"></div>
+<div><label for="tgl">Tanggal</label><input id="tgl" type="date"></div>
+</div>
+<p style="color:var(--mute);margin-bottom:0">Judul: <b>LKPD Hukum Pascal Interaktif</b> — Materi Fluida Statis</p>
+</section>
+
+<section id="tujuan"><h2><span>2</span>Tujuan Pembelajaran</h2>
+<p>Setelah menyelesaikan LKPD ini, kamu diharapkan mampu:</p>
+<ol>
+<li>Menjelaskan konsep tekanan dan bunyi Hukum Pascal.</li>
+<li>Menghitung gaya dan luas penampang pada sistem hidrolik dengan persamaan Hukum Pascal.</li>
+<li>Mengoperasikan simulator, mengamati perubahan variabel, dan mencatat hasilnya.</li>
+<li>Menganalisis hubungan antara gaya masukan, luas penampang piston, dan gaya keluaran, lalu menarik kesimpulan.</li>
+<li>Menyebutkan penerapan Hukum Pascal dalam kehidupan sehari-hari.</li>
+</ol></section>
+
+<section id="petunjuk"><h2><span>3</span>Petunjuk Penggunaan</h2>
+<h3>Menggunakan LKPD</h3>
+<ol>
+<li>Isi identitas, lalu baca tujuan pembelajaran.</li>
+<li>Pelajari materi dan contoh soal sebelum bereksperimen.</li>
+<li>Kerjakan setiap bagian secara berurutan, mulai dari eksperimen sampai refleksi.</li>
+<li>Jawaban yang kamu ketik tersimpan selama halaman ini terbuka. Gunakan tombol <b>Cetak / simpan PDF</b> di bagian akhir sebelum menutup halaman.</li>
+</ol>
+<h3>Menggunakan simulator</h3>
+<ol>
+<li>Pastikan perangkat tersambung ke internet agar simulator tampil.</li>
+<li>Ubah satu variabel dalam satu waktu (gaya masukan <i>F</i><sub>1</sub>, luas piston <i>A</i><sub>1</sub>, atau luas piston <i>A</i><sub>2</sub>), lalu amati gaya keluaran <i>F</i><sub>2</sub>.</li>
+<li>Jika simulator tidak tampil, pakai tombol <b>Buka di tab baru</b> di bagian eksperimen.</li>
+</ol></section>
+
+<section id="materi"><h2><span>4</span>Materi Teori</h2>
+<h3>Tekanan</h3>
+<p>Tekanan adalah gaya yang bekerja pada setiap satuan luas permukaan.</p>
+<div class="formula"><i>P</i> = <span class="fr"><b><i>F</i></b><b><i>A</i></b></span> &nbsp;&nbsp; (satuan Pa = N/m²)</div>
+<h3>Hukum Pascal</h3>
+<p>Tekanan yang diberikan pada zat cair dalam ruang tertutup diteruskan sama besar ke segala arah. Pada sistem hidrolik, tekanan di piston 1 sama dengan tekanan di piston 2.</p>
+<div class="formula"><i>P</i><sub>1</sub> = <i>P</i><sub>2</sub><br><span class="fr"><b><i>F</i><sub>1</sub></b><b><i>A</i><sub>1</sub></b></span> = <span class="fr"><b><i>F</i><sub>2</sub></b><b><i>A</i><sub>2</sub></b></span></div>
+<div class="grid">
+<div class="mini"><b>P₁, P₂</b><br>tekanan pada piston 1 dan 2 (Pa)</div>
+<div class="mini"><b>F₁, F₂</b><br>gaya pada piston 1 dan 2 (N)</div>
+<div class="mini"><b>A₁, A₂</b><br>luas penampang piston 1 dan 2 (m²)</div>
+</div>
+<p>Karena tekanan sama, piston yang luas penampangnya lebih besar menghasilkan gaya yang lebih besar. Gaya kecil di piston kecil dapat mengangkat beban berat di piston besar.</p>
+<h3>Penerapan dalam kehidupan sehari-hari</h3>
+<div class="grid">
+<div class="mini"><b>Dongkrak hidrolik</b><br>Gaya kecil pada piston kecil menghasilkan gaya besar untuk mengangkat kendaraan.</div>
+<div class="mini"><b>Rem hidrolik</b><br>Tekanan fluida diteruskan ke bagian pengereman sehingga kendaraan melambat atau berhenti.</div>
+<div class="mini"><b>Pengangkat mobil hidrolik</b><br>Di bengkel, perbedaan luas piston membuat gaya keluaran jauh lebih besar.</div>
+<div class="mini"><b>Mesin pres hidrolik</b><br>Tekanan fluida menghasilkan gaya besar untuk menekan atau membentuk bahan.</div>
+</div></section>
+
+<section id="contoh"><h2><span>5</span>Contoh Soal</h2>
+<div class="q"><b>Contoh 1.</b> Piston kecil sebuah sistem hidrolik berluas 10 cm² diberi gaya 20 N. Luas piston besar 500 cm². Berapa gaya pada piston besar?
+<details><summary>Lihat pembahasan</summary>
+<p>Diketahui: <i>F</i><sub>1</sub> = 20 N, <i>A</i><sub>1</sub> = 10 cm², <i>A</i><sub>2</sub> = 500 cm².<br>
+<i>F</i><sub>2</sub> = <i>F</i><sub>1</sub> × <i>A</i><sub>2</sub> / <i>A</i><sub>1</sub> = 20 × 500 / 10 = <b>1.000 N</b>.<br>
+Gaya diperbesar 50 kali, sama dengan perbandingan luas pistonnya.</p></details></div>
+<div class="q"><b>Contoh 2.</b> Dongkrak hidrolik mengangkat beban 12.000 N pada piston besar berluas 8.000 cm². Luas piston kecil 20 cm². Berapa gaya minimum pada piston kecil?
+<details><summary>Lihat pembahasan</summary>
+<p>Diketahui: <i>F</i><sub>2</sub> = 12.000 N, <i>A</i><sub>2</sub> = 8.000 cm², <i>A</i><sub>1</sub> = 20 cm².<br>
+<i>F</i><sub>1</sub> = <i>F</i><sub>2</sub> × <i>A</i><sub>1</sub> / <i>A</i><sub>2</sub> = 12.000 × 20 / 8.000 = <b>30 N</b>.<br>
+Satuan luas boleh tetap cm² karena yang dipakai hanya perbandingannya.</p></details></div>
+</section>
+
+<section id="eksperimen"><h2><span>6</span>Kegiatan Eksperimen</h2>
+<p><b>Tujuan:</b> mengamati pengaruh gaya masukan dan luas penampang piston terhadap gaya keluaran pada sistem hidrolik.</p>
+<p><b>Rumusan masalah:</b> bagaimana hubungan antara luas penampang piston dan gaya keluaran jika gaya masukan dijaga tetap?</p>
+<p><b>Hipotesis:</b></p>
+<textarea id="hipotesis" placeholder="Tuliskan dugaanmu sebelum bereksperimen…"></textarea>
+<h3 style="margin-top:20px">Langkah kerja</h3>
+<ol>
+<li>Buka simulator di bawah ini dan kenali bagian-bagiannya: piston 1, piston 2, dan fluida.</li>
+<li>Tetapkan nilai awal <i>F</i><sub>1</sub>, <i>A</i><sub>1</sub>, dan <i>A</i><sub>2</sub>. Catat sebagai percobaan 1 di tabel pengamatan.</li>
+<li>Percobaan 2–3: ubah hanya <i>A</i><sub>2</sub> (<i>F</i><sub>1</sub> dan <i>A</i><sub>1</sub> tetap). Catat <i>F</i><sub>2</sub> yang ditampilkan simulator.</li>
+<li>Percobaan 4–5: ubah hanya <i>F</i><sub>1</sub> (<i>A</i><sub>1</sub> dan <i>A</i><sub>2</sub> tetap). Catat <i>F</i><sub>2</sub>.</li>
+<li>Tambahkan percobaan lain bila perlu, lalu lanjutkan ke tabel pengamatan.</li>
+</ol>
+<div class="sim">
+<div class="simbar"><span><b>Simulator Hukum Pascal Interaktif</b></span>
+<a class="btn alt" href="https://sites.google.com/view/simulatorhukumpascalinteraktif/full-page-embed" target="_blank" rel="noopener">Buka di tab baru</a></div>
+<iframe src="https://sites.google.com/view/simulatorhukumpascalinteraktif/full-page-embed" title="Simulator Hukum Pascal Interaktif" loading="lazy" allowfullscreen></iframe>
+</div>
+</section>
+
+<section id="tabel"><h2><span>7</span>Tabel Pengamatan</h2>
+<p>Isi kolom putih dari simulator. Kolom abu-abu terhitung otomatis dari rumus <i>F</i><sub>2</sub> = <i>F</i><sub>1</sub> × <i>A</i><sub>2</sub> / <i>A</i><sub>1</sub>. Pakai satuan luas yang sama untuk <i>A</i><sub>1</sub> dan <i>A</i><sub>2</sub>.</p>
+<div class="sim">
+<div class="simbar"><span>Perlu membuka simulator lagi? Gunakan versi di bawah ini sambil mengisi tabel.</span>
+<button type="button" class="alt" id="toggleSim2" aria-expanded="false">Tampilkan simulator</button></div>
+<div id="sim2" hidden><iframe src="about:blank" data-src="https://sites.google.com/view/simulatorhukumpascalinteraktif/full-page-embed" title="Simulator Hukum Pascal Interaktif (tabel pengamatan)"></iframe></div>
+</div>
+<div class="tw"><table id="tbl">
+<thead><tr><th>No</th><th><i>F</i><sub>1</sub> (N)</th><th><i>A</i><sub>1</sub></th><th><i>A</i><sub>2</sub></th><th><i>P</i><sub>1</sub> = <i>F</i><sub>1</sub>/<i>A</i><sub>1</sub></th><th><i>F</i><sub>2</sub> simulator (N)</th><th><i>F</i><sub>2</sub> hitung (N)</th><th>Selisih (%)</th></tr></thead>
+<tbody></tbody></table></div>
+<p style="margin-top:14px"><button type="button" id="addRow">Tambah baris</button></p>
+</section>
+
+<section id="analisis"><h2><span>8</span>Analisis</h2>
+<p>Jawab berdasarkan data pada tabel pengamatanmu.</p>
+<div class="q"><label for="a1">1. Saat <i>A</i><sub>2</sub> diperbesar dan <i>F</i><sub>1</sub>, <i>A</i><sub>1</sub> tetap, apa yang terjadi pada <i>F</i><sub>2</sub>? Jelaskan dengan data.</label><textarea id="a1"></textarea></div>
+<div class="q"><label for="a2">2. Saat <i>F</i><sub>1</sub> diperbesar dan kedua luas piston tetap, bagaimana perubahan <i>F</i><sub>2</sub>?</label><textarea id="a2"></textarea></div>
+<div class="q"><label for="a3">3. Bandingkan nilai <i>P</i><sub>1</sub> dengan tekanan di piston 2 pada setiap percobaan. Apa yang kamu temukan?</label><textarea id="a3"></textarea></div>
+<div class="q"><label for="a4">4. Apakah <i>F</i><sub>2</sub> simulator sama dengan <i>F</i><sub>2</sub> hitung? Jika ada selisih, apa kemungkinan penyebabnya?</label><textarea id="a4"></textarea></div>
+<div class="q"><label for="a5">5. Tuliskan kesimpulan percobaanmu dan apakah hipotesismu terbukti.</label><textarea id="a5"></textarea></div>
+</section>
+
+<section id="latihan"><h2><span>9</span>Latihan Soal</h2>
+<div class="q"><label for="l1">1. Piston kecil berluas 4 cm² diberi gaya 15 N. Luas piston besar 80 cm². Hitung gaya pada piston besar.</label><textarea id="l1"></textarea>
+<details><summary>Lihat kunci</summary><p><i>F</i><sub>2</sub> = 15 × 80 / 4 = <b>300 N</b>.</p></details></div>
+<div class="q"><label for="l2">2. Dongkrak hidrolik mengangkat beban 8.000 N. Luas piston kecil 5 cm² dan piston besar 200 cm². Hitung gaya minimum pada piston kecil.</label><textarea id="l2"></textarea>
+<details><summary>Lihat kunci</summary><p><i>F</i><sub>1</sub> = 8.000 × 5 / 200 = <b>200 N</b>.</p></details></div>
+<div class="q"><label for="l3">3. Mengapa dongkrak hidrolik dapat mengangkat mobil hanya dengan gaya tangan yang kecil? Jelaskan dengan Hukum Pascal.</label><textarea id="l3"></textarea>
+<details><summary>Lihat kunci</summary><p>Tekanan yang diberikan pada piston kecil diteruskan sama besar oleh fluida ke piston besar. Karena luas piston besar jauh lebih besar, gaya yang dihasilkan (<i>F</i> = <i>P</i> × <i>A</i>) juga jauh lebih besar.</p></details></div>
+</section>
+
+<section id="evaluasi"><h2><span>10</span>Evaluasi</h2>
+<p>Pilih satu jawaban untuk tiap soal, lalu tekan <b>Periksa jawaban</b>.</p>
+<div id="quiz"></div>
+<p><button type="button" id="checkQ">Periksa jawaban</button> <button type="button" class="alt" id="resetQ">Ulangi</button></p>
+<div class="score" id="score" aria-live="polite"></div>
+</section>
+
+<section id="refleksi"><h2><span>11</span>Refleksi</h2>
+<div class="q"><label for="r1">Bagian apa dari Hukum Pascal yang paling kamu pahami setelah bereksperimen?</label><textarea id="r1"></textarea></div>
+<div class="q"><label for="r2">Bagian mana yang masih membingungkan atau ingin kamu tanyakan kepada guru?</label><textarea id="r2"></textarea></div>
+<div class="q"><label for="r3">Bagaimana simulator membantumu memahami materi?</label><textarea id="r3"></textarea></div>
+<p><button type="button" onclick="window.print()">Cetak / simpan PDF</button></p>
+</section>
+</main>
+<footer>LKPD Digital Hukum Pascal • Fisika SMA/MA Kelas XI • Model pembelajaran inkuiri terbimbing</footer>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+/* Tabel pengamatan */
+var tb=$('#tbl tbody');
+function fmt(n){return isFinite(n)?(Math.round(n*1000)/1000).toString().replace('.',','):'–'}
+function num(v){return parseFloat(String(v).replace(',','.'))}
+function addRow(){
+  var i=tb.rows.length+1,tr=document.createElement('tr');
+  tr.innerHTML='<td>'+i+'</td>'+
+  ['f1','a1','a2'].map(function(k){return '<td><input type="number" step="any" min="0" data-k="'+k+'" aria-label="'+k+' percobaan '+i+'"></td>'}).join('')+
+  '<td class="calc" data-o="p1">–</td>'+
+  '<td><input type="number" step="any" min="0" data-k="f2s" aria-label="F2 simulator percobaan '+i+'"></td>'+
+  '<td class="calc" data-o="f2">–</td><td class="calc" data-o="d">–</td>';
+  tb.appendChild(tr);
+}
+function recalc(tr){
+  var g=function(k){return num($('[data-k="'+k+'"]',tr).value)};
+  var f1=g('f1'),a1=g('a1'),a2=g('a2'),f2s=g('f2s');
+  var f2=f1*a2/a1;
+  $('[data-o="p1"]',tr).textContent=fmt(f1/a1);
+  $('[data-o="f2"]',tr).textContent=fmt(f2);
+  $('[data-o="d"]',tr).textContent=(isFinite(f2)&&isFinite(f2s)&&f2!==0)?fmt(Math.abs(f2s-f2)/f2*100):'–';
+}
+tb.addEventListener('input',function(e){recalc(e.target.closest('tr'))});
+$('#addRow').onclick=addRow;
+for(var i=0;i<5;i++)addRow();
+
+/* Simulator kedua: dimuat saat dibuka */
+var ts=$('#toggleSim2'),s2=$('#sim2');
+ts.onclick=function(){
+  var open=s2.hidden;s2.hidden=!open;
+  ts.textContent=open?'Sembunyikan simulator':'Tampilkan simulator';
+  ts.setAttribute('aria-expanded',open);
+  var f=$('iframe',s2);if(open&&f.src==='about:blank')f.src=f.dataset.src;
+};
+
+/* Evaluasi pilihan ganda */
+var Q=[
+ {q:'Pernyataan yang sesuai dengan Hukum Pascal adalah…',o:['Gaya pada fluida selalu sama di semua titik','Tekanan pada fluida dalam ruang tertutup diteruskan sama besar ke segala arah','Tekanan fluida hanya bekerja ke arah bawah','Tekanan fluida bergantung pada massa jenis benda yang tercelup'],a:1,e:'Hukum Pascal: tekanan pada fluida tertutup diteruskan sama besar ke segala arah.'},
+ {q:'Piston kecil berluas 2 cm² diberi gaya 10 N. Jika luas piston besar 40 cm², gaya pada piston besar adalah…',o:['0,5 N','20 N','200 N','400 N'],a:2,e:'F₂ = 10 × 40 / 2 = 200 N.'},
+ {q:'Gaya masukan dan luas piston kecil dijaga tetap. Jika luas piston besar diperbesar, gaya keluaran akan…',o:['Mengecil','Tetap','Membesar','Menjadi nol'],a:2,e:'F₂ = F₁ × A₂ / A₁, sehingga F₂ sebanding dengan A₂.'},
+ {q:'Alat berikut yang TIDAK memanfaatkan Hukum Pascal adalah…',o:['Dongkrak hidrolik','Rem hidrolik','Mesin pres hidrolik','Kapal yang mengapung di laut'],a:3,e:'Kapal mengapung karena gaya apung (Hukum Archimedes).'},
+ {q:'Gaya 50 N bekerja pada luas 0,01 m². Besar tekanannya adalah…',o:['0,5 Pa','500 Pa','5.000 Pa','50.000 Pa'],a:2,e:'P = F/A = 50 / 0,01 = 5.000 Pa.'}
+];
+var qz=$('#quiz');
+function build(){
+  qz.innerHTML=Q.map(function(x,i){
+    return '<div class="q" data-i="'+i+'"><b>'+(i+1)+'. '+x.q+'</b>'+
+    x.o.map(function(t,j){return '<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+t+'</span></label>'}).join('')+
+    '<div class="fb"></div></div>';
+  }).join('');
+  $('#score').textContent='';
+}
+build();
+$('#checkQ').onclick=function(){
+  var s=0,miss=0;
+  Q.forEach(function(x,i){
+    var box=$('[data-i="'+i+'"]',qz),c=box.querySelector('input:checked'),fb=$('.fb',box);
+    if(!c){miss++;fb.className='fb bad';fb.textContent='Belum dijawab.';return}
+    if(+c.value===x.a){s++;fb.className='fb ok';fb.textContent='Benar. '+x.e}
+    else{fb.className='fb bad';fb.textContent='Kurang tepat. '+x.e}
+  });
+  $('#score').textContent='Nilai: '+Math.round(s/Q.length*100)+' ('+s+' dari '+Q.length+' benar)'+(miss?' • '+miss+' soal belum dijawab':'');
+};
+$('#resetQ').onclick=build;
+
+/* Penanda menu aktif */
+var links=[].slice.call(document.querySelectorAll('#menu a'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}
+})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
